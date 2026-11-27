@@ -166,7 +166,7 @@ class VZMuholdFelulet:
         if not mentes_helye:
             return
 
-        betutipus = "Courier"
+        #betutipus = "Courier"
         try:
             pdfmetrics.registerFont(TTFont("Consolas", "C:/Windows/Fonts/consola.ttf"))
             betutipus = "Consolas"

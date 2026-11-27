@@ -38,7 +38,7 @@ def vz_adatok_kinyerese(forras, valasztott_csomag):
     helyi_fajl = forras
     ideiglenes = False
 
-    if forras.startswith("http://") or forras.startswith("https://"):
+    if forras.startswith("https://") or forras.startswith("https://"):
         helyi_fajl = "ideiglenes_letoltes.pdf"
         urllib.request.urlretrieve(forras, helyi_fajl)
         ideiglenes = True
