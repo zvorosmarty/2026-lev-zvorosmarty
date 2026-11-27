@@ -1,5 +1,11 @@
-# Név bekérése a felhasználótól
-nev = input("Add meg a neved: ")
+import tkinter as tk
+from felulet import VZMuholdFelulet
 
-# Üdvözlés kiírása a képernyőre
-print(f"Szia, {nev}!")
+def main():
+    root = tk.Tk()
+    app = VZMuholdFelulet(root)
+    root.mainloop()
+
+if __name__ == "__main__":
+    main()
+
