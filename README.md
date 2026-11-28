@@ -75,5 +75,7 @@ nezet_frissitese(), exportalas_pdf().
 Indítás: main.py
 Alapablak: root (tk.Tk())
 Programnév (példány): app (VZMuholdFelulet(root))
+A programban az alábbi linken elérhető fájlt kell megnyitni.
+
 Link:https://multimedia.one.hu/pdf/one/aszf/20210630Utan/lakossagi/2026/2026-01-01/ASZF_1B_melleklet_1_fuggelek_hatalyos_20260101.pdf?_gl=1*2c9frp*_gcl_au*MjAyNzA0MjQ4LjE3OTU3NDAwMTkuMTE4NTc1MzQ2NC4xNzk1NzQxMzU0LjE3OTU3NDEzNjUuNzI2NjI0MjY2LjE3OTU3NDEzNTQuMTc5NTc0MTM2NQ..*_ga*Mzg4MzE1Mzc2LjE3OTU3NDAwMjA.*_ga_5EG6K08233*czE3OTU3NDAwMjAkbzEkZzEkdDE3OTU3NDE0OTIkajQyJGwwJGgw
 
