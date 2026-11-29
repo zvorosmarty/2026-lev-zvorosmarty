@@ -11,7 +11,7 @@ class VZMuholdFelulet:
 
     def __init__(self, root):
         self.root = root
-        self.root.title("ONE ÁSZF feldolgozó program")
+        self.root.title("ONE ÁSZF feldolgozó program v1.0")
         self.root.geometry("950x660")
 
         self.feldolgozo = VZMuholdFeldolgozo()
@@ -140,7 +140,7 @@ class VZMuholdFelulet:
         self.szamlalo_cimke.pack(side=tk.RIGHT, padx=10)
 
         nezet_keret = tk.LabelFrame(
-            self.root, text=" Kiszűrt csatornák ", padx=10, pady=8
+            self.root, text=" Kiszűrt csatornák-szerkeszthető! ", padx=10, pady=8
         )
         nezet_keret.pack(fill=tk.BOTH, expand=True, padx=10, pady=5)
 
@@ -164,7 +164,7 @@ class VZMuholdFelulet:
 
         messagebox.showwarning(
             "Figyelmeztetés",
-            "Szűrés közben ne módosítsd a csomagot!",
+            "Szűrés közben ne módosítsa a csomagot,mert a program erre még nincs felkészítve!",
         )
 
     def csomag_hozzaadasa(self):
