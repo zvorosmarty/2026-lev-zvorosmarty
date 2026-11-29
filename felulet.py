@@ -1,3 +1,4 @@
+import os
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
@@ -102,7 +103,7 @@ class VZMuholdFelulet:
         tk.Button(
             also_szuro_sor,
             text="Csomag regisztrálása",
-            bg="#cce5ff",
+            bg="Lightblue",
             command=self.csomag_hozzaadasa,
         ).pack(side=tk.LEFT, padx=5)
 
@@ -119,7 +120,7 @@ class VZMuholdFelulet:
 
         self.export_gomb = tk.Button(
             gomb_keret,
-            text="Exportálás PDF-be",
+            text="Exportálás PDF-be csomagnévvel",
             bg="lightblue",
             command=self.exportalas_pdf,
         )
@@ -134,7 +135,7 @@ class VZMuholdFelulet:
             gomb_keret,
             text="Talált csatornák: 0 db",
             font=("Arial", 10, "bold"),
-            fg="darkgreen",
+            fg="black",
         )
         self.szamlalo_cimke.pack(side=tk.RIGHT, padx=10)
 
@@ -161,6 +162,11 @@ class VZMuholdFelulet:
         gorgeto_y.config(command=self.view_szoveg.yview)
         gorgeto_x.config(command=self.view_szoveg.xview)
 
+        messagebox.showwarning(
+            "Figyelmeztetés",
+            "Szűrés közben ne módosítsd a csomagot!",
+        )
+
     def csomag_hozzaadasa(self):
         uj_nev = self.uj_csomag_var.get().strip()
         if not uj_nev:
@@ -169,7 +175,7 @@ class VZMuholdFelulet:
 
         if any(c.lower() == uj_nev.lower() for c in self.csomagok):
             messagebox.showinfo(
-                "Már létezik", f"A(z) '{uj_nev}' csomag már szerepel a listában."
+                "Már létezik", f"A '{uj_nev}' csomag már benne van a listában."
             )
             return
 
@@ -190,14 +196,14 @@ class VZMuholdFelulet:
         if kivalasztott == "Összes DVB-S /új csomag is/":
             messagebox.showwarning(
                 "Nem törölhető",
-                "Az 'Összes DVB-S /új csomag is/' alapértelmezett opció nem törölhető.",
+                "Az 'Összes DVB-S /új csomag is/' alapértelmezett csomag nem törölhető.",
             )
             return
 
         if kivalasztott in self.csomagok:
             if messagebox.askyesno(
                 "Törlés megerősítése",
-                f"Biztosan törölni szeretnéd a(z) '{kivalasztott}' csomagot a listából?",
+                f"Biztosan törölni szeretnéd  '{kivalasztott}' csomagot a listából?",
             ):
                 self.csomagok.remove(kivalasztott)
                 self.csomag_combo["values"] = self.csomagok
@@ -220,7 +226,10 @@ class VZMuholdFelulet:
             self.allapot_cimke.config(text="")
 
     def fajl_tallozasa(self):
+        sajat_konyvtar = os.path.dirname(os.path.abspath(__file__))
         utvonal = filedialog.askopenfilename(
+            initialdir=sajat_konyvtar,
+            defaultextension=".pdf",
             filetypes=[("PDF fájlok", "*.pdf")]
         )
         if utvonal:
@@ -285,23 +294,27 @@ class VZMuholdFelulet:
     def exportalas_pdf(self):
         tartalom = self.view_szoveg.get("1.0", tk.END).strip()
         if not tartalom:
-            messagebox.showwarning("Üres lista", "Nincs mit exportálni!")
+            messagebox.showwarning("Üres a lista", "Nincs mit exportálni!")
             return
 
         mentes_helye = filedialog.asksaveasfilename(
+            initialdir=os.path.join(os.path.expanduser("~"), "Documents"),
             defaultextension=".pdf",
             filetypes=[("PDF fájl", "*.pdf")],
-            initialfile="muhold_frekvenciak.pdf",
+            initialfile="műholdvevő_programozás.pdf",
         )
         if not mentes_helye:
             return
 
+        csomag_nev = self.csomag_var.get()
+        cim = f"Műholdas csatornakiosztás - Csomag: {csomag_nev}"
+
         try:
-            pdf_mentese(mentes_helye, tartalom)
+            pdf_mentese(mentes_helye, tartalom, cim=cim)
             messagebox.showinfo(
-                "Siker", "A PDF exportálás sikeresen megtörtént!"
+                "Kész!", "A PDF exportálás sikeresen megtörtént!"
             )
         except Exception as hiba:
             messagebox.showerror(
-                "Mentési hiba", f"Nem sikerült elmenteni a PDF fájlt:\n{hiba}"
+                "Nincs kész!", f"Nem sikerült elmenteni a PDF fájlt:\n{hiba}"
             )

@@ -13,9 +13,9 @@ A program a szolgáltatói ÁSZF PDF dokumentumából (helyi fájlból vagy webe
 A grafikus felületen új díjcsomagok regisztrálhatók a legördülő listába, illetve törölhetők a nem kívánt elemek; a módosított lista automatikusan mentésre
 kerül (csomagok.json). A feldolgozó a PDF-ben előforduló, ponttal vagy vesszővel elírt frekvenciákat is (pl. 12.111 -> 12111) egységesítve felismeri.
 Az eredményt egy sortördelés nélküli, két irányban görgethető szöveges mezőben jeleníti meg igény szerint frekvenciák szerint csoportosítva, számlálja a
-talált csatornák darabszámát,
-és lehetővé teszi az eredmény exportálását PDF fájlba.Az Összes DVB-S /új csomag is/ azért kell,mert karácsony tájékán szoktak elérhetővé tenni a csomagomban
-egyébként nem elérhető csatornákat is néhány hétre.
+talált csatornák darabszámát,és lehetővé teszi az eredmény exportálását PDF fájlba,a csomagnévvel együtt.Az Összes DVB-S /új csomag is/ azért kell,mert 
+karácsony tájékán szoktak elérhetővé tenni a csomagomban egyébként nem elérhető csatornákat is néhány hétre.A program még feljesztés alatt van ,
+nincs mindenre felkészítve,például nem szabad csomagot módosítani, amikor szűrés van folyamatban,mert nem valós eredmények születnek!
 
 
 Indításhoz szükséges modulok
